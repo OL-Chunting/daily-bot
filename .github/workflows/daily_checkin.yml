@@ -1,0 +1,18 @@
+name: Daily Discord Reminder
+
+on:
+  schedule:
+    # 台北時間早上 10:00 (UTC 02:00)
+    - cron: '0 2 * * *'
+  workflow_dispatch: # 讓我們可以手動測試
+
+jobs:
+  send_reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Message
+        run: |
+          curl -H "Content-Type: application/json" \
+               -X POST \
+               -d '{"content": "☀️ 早上好！簽到時間到了。\n🔗 簽到連結：https://www.swordofjustice.com/h5/20260424/vip/#/"}' \
+               ${{ secrets.DISCORD_WEBHOOK }}
