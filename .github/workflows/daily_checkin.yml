@@ -1,9 +1,9 @@
 name: Daily Discord Reminder
 
 on:
-  schedule:
-    # 台北時間早上 10:00 (UTC 02:00)
-    - cron: '0 2 * * *'
+#  schedule:
+#   # 台北時間早上 10:00 (UTC 02:00)
+#  - cron: '0 2 * * *'
   workflow_dispatch: # 讓我們可以手動測試
 
 jobs:
